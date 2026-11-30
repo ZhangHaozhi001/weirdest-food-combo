@@ -36,6 +36,9 @@ const back = readFileSync(outPath, "utf8");
 if (back !== ENTRY) {
   throw new Error("read-back does not match the entry line");
 }
+if (Buffer.byteLength(back, "utf8") !== Buffer.byteLength(ENTRY, "utf8")) {
+  throw new Error("read-back byte length differs from the entry byte length");
+}
 if (back.endsWith("\n")) {
   throw new Error("a trailing newline appeared in the entry file");
 }
